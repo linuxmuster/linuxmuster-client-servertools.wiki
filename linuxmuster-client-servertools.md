@@ -69,5 +69,44 @@ etc/linuxmuster-client/onboot.d/01_wol.sh
 those files might end up being delivered by linuxmuster-client-adsso on the client in the future.
 
 ## linuxmuster-mcpfd (make-client-package-for-download)
+create a package from your linuxclient-configuration.
 
-create ... 
+#### Example explained:
+```
+linuxmuster-mcpfd -s start.conf.manjaro32 -t manjaro_32bit -i "Mein 32bit Manjaro Dez 2019"
+Information:
+ Cloop name:     manjaro32-1119.cloop -> manjaro_32bit.cloop
+ Hardware class: manjaro32 -> manjaro_32bit
+ Patchclass:     manjaro -> manjaro_32bit
+ start.conf:     start.conf.manjaro32 -> start.conf.manjaro_32bit
+ Dir that will be packaged: /srv/linbo/linuxmuster-client/manjaro/
+ Additional Information: Mein 32bit Manjaro Dez 2019
+ Do you want to continue (may take a while) [Y/n]
+Creating package...
+ Adding start.conf.manjaro32 to package as start.conf.manjaro_32bit
+ Renaming cloop in start.conf.manjaro_32bit to manjaro_32bit.cloop
+ Adding manjaro32-1119.cloop to package as manjaro_32bit.cloop
+ Adding manjaro32-1119.cloop.info to package as manjaro_32bit.cloop.info
+ Adding manjaro32-1119.cloop.desc to package as manjaro_32bit.cloop.desc
+ Adding patchfiles to package
+ Emptying linuxmuster-client/manjaro_32bit/common/root/.ssh/authorized_keys
+ Create tar-package
+ Calculate package hash
+ Add Name and information
+done.
+
+You might want to add some version information in the file /srv/linbo/manjaro_32bit.clpkg.meta.
+Lines should begin with #
+
+To publish this cloop to the community, provide the files
+
+  /srv/linbo/manjaro_32bit.clpkg.tar.bz2
+  /srv/linbo/manjaro_32bit.clpkg.meta
+
+to a maintainer who has write access to the download server.
+
+```
+* Hardwareclass, patchclass and name of the cloop will all be converted to the given targetname ``-t targetname``. 
+* only relevant files will be added: *macct-file does not make sense to pack and roll out.
+* The maintainer of this Cloop-Package is supposed to ship relevant files in the postsyncdir **and** the corresponding postsync.d-files if needed.
+* If generic postsync.d-files are shipped with, the command linuxmuster-client will overwrite (and backup) them, thus rather write an issue here in github instead of shipping a custom xx-lcst-yyy file with your cloop-package.
