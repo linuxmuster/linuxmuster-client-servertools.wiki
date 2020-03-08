@@ -3,13 +3,15 @@ Welcome to the linuxmuster-client-servertools wiki!
 The purpose of this repository is a to create a debian package "linuxmuster-client-servertools" to be installed in an linuxmuster.net environment. It contains some tools and some data to easily manipulate linuxclients distributed with linbo.
 
 
-### data
+### data on the download-server
 The files on the server are of the form:
 ```
 https://download.linuxmuster.net/client-cloops/v7/hwclass/hwclass-clpkg.tar.bz2
 https://download.linuxmuster.net/client-cloops/v7/hwclass/hwclass-clpkg.meta
 ```
 The file ``meta`` contains information about the package as well as an md5-hash-sum about the tar-archive.
+
+### local data, when downloaded and extracted
 
 Within the tar.bz2 files there are commonly the following files:
 ```
@@ -39,6 +41,7 @@ Furthermore, there are commonly used postsync-scripts in ``linuxmuster-client/pa
 04-lcst-generate-hosts
 05-lcst-fix-permissions
 ```
+Those filenames speak for themselves. The last one fixes permissions on usual files that are critical for a linux system to work, e.g. ``/etc/shadow``
 
 All of this manipulated data is quite generic across several linux-flavours. Thus the chances are high that a cloop-creator does not have to edit those files.
 
@@ -56,6 +59,14 @@ show all packages that can be downloaded from the server
 #### auto (-a auto)
 downloads the two files, verifies the archive integrity, unpacks it, copy the data to its final destination (-a get-cloop) and configures the corresponding hardware class / patchclass (-a configure). Sets the password-file for the linuxadmin in the client (-a set-postsync-pass)
 
-## linuxmuster-mcpfd (linuxmuster-make-client-package-for-download)
+### additional data (date: 8.3.2020)
+```
+etc/cups/client.conf
+etc/linuxmuster-client/onboot.d/01_wol.sh
+etc/systemd/timesyncd.conf
+```
+those files might end up being delivered by linuxmuster-client-adsso on the client in the future.
+
+## linuxmuster-mcpfd (make-client-package-for-download)
 
 create ... 
