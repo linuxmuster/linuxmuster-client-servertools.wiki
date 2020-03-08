@@ -37,10 +37,10 @@ which are configured either once from the linuxmuster-client script (``authorize
 Furthermore, there are commonly used postsync-scripts in ``linuxmuster-client/patchclass/common/postsync.d/``
 ```
 01-lcst-setlocalpasswords
-02-lcst-patch-sshd-config
+##02-lcst-patch-sshd-config - obsolete, done by linuxmuster-client
 03-lcst-fix-fstab
 04-lcst-generate-hosts
-05-lcst-fix-timesyncd
+05-lcst-fix-timesyncd - obsolete, done by linuxmuster-client
 09-lcst-fix-permissions
 ```
 Those filenames speak for themselves. The last one fixes permissions on usual files that are critical for a linux system to work, e.g. ``/etc/shadow``
