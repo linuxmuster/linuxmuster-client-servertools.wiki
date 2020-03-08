@@ -22,13 +22,14 @@ cloopname.cloop
 linuxmuster-client/
 ```
 where ``cloopname`` is the same as ``hwclass`` for easy handling.
-Within the folder ``linuxmuster-client`` there are commonly the following files:
+Within the folder ``linuxmuster-client`` there are commonly the following files, which have some installation-specific variables (or should be regenerated after download):
 ```
 linuxmuster-client/patchclass/common/root/.ssh/authorized_keys  (empty, will be generated)
-linuxmuster-client/patchclass/common/etc/ssh/sshd_config
+linuxmuster-client/patchclass/common/etc/ssh/sshd_config (SERVERIP)
 linuxmuster-client/patchclass/common/passwords (empty, will be generated)
-linuxmuster-client/patchclass/common/etc/hosts
-linuxmuster-client/patchclass/common/etc/fstab
+linuxmuster-client/patchclass/common/etc/hosts (SERVERIP, SERVERNAME, DOMAINNAME)
+linuxmuster-client/patchclass/common/etc/fstab (partitions)
+linuxmuster-client/patchclass/common/etc/systemd/timesyncd.conf (SERVERIP)
 linuxmuster-client/patchclass/common/postsync.d/
 ```
 which are configured either once from the linuxmuster-client script (``authorized_keys, sshd_config``) or on every synchronisation using the postsync of LINBO (``/etc/hosts, /etc/fstab``).
@@ -39,7 +40,8 @@ Furthermore, there are commonly used postsync-scripts in ``linuxmuster-client/pa
 02-lcst-patch-sshd-config
 03-lcst-fix-fstab
 04-lcst-generate-hosts
-05-lcst-fix-permissions
+05-lcst-fix-timesyncd
+09-lcst-fix-permissions
 ```
 Those filenames speak for themselves. The last one fixes permissions on usual files that are critical for a linux system to work, e.g. ``/etc/shadow``
 
@@ -53,17 +55,16 @@ This tool downloads, extracts and copies a linuxclient-cloop from the server and
 ``/etc/linuxmuster/client-servertools.conf``
 
 ### commands
-#### list-available (-l
+#### list-available (-l)
 show all packages that can be downloaded from the server
 
-#### auto (-a auto)
+#### auto (-a auto, -a get-cloop, -a configure, -a set-postsync-pass)
 downloads the two files, verifies the archive integrity, unpacks it, copy the data to its final destination (-a get-cloop) and configures the corresponding hardware class / patchclass (-a configure). Sets the password-file for the linuxadmin in the client (-a set-postsync-pass)
 
 ### additional data (date: 8.3.2020)
 ```
 etc/cups/client.conf
 etc/linuxmuster-client/onboot.d/01_wol.sh
-etc/systemd/timesyncd.conf
 ```
 those files might end up being delivered by linuxmuster-client-adsso on the client in the future.
 
