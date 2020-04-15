@@ -40,7 +40,6 @@ Furthermore, there are commonly used postsync-scripts in ``linuxmuster-client/pa
 ##02-lcst-patch-sshd-config - obsolete, done by linuxmuster-client
 03-lcst-fix-fstab
 04-lcst-generate-hosts
-05-lcst-fix-timesyncd - obsolete, done by linuxmuster-client
 09-lcst-fix-permissions
 ```
 Those filenames speak for themselves. The last one fixes permissions on usual files that are critical for a linux system to work, e.g. ``/etc/shadow``
@@ -55,18 +54,17 @@ This tool downloads, extracts and copies a linuxclient-cloop from the server and
 ``/etc/linuxmuster/client-servertools.conf``
 
 ### commands
-#### list-available (-l)
+#### list
 show all packages that can be downloaded from the server
 
-#### auto (-a auto, -a get-cloop, -a configure, -a set-postsync-pass)
-downloads the two files, verifies the archive integrity, unpacks it, copy the data to its final destination (-a get-cloop) and configures the corresponding hardware class / patchclass (-a configure). Sets the password-file for the linuxadmin in the client (-a set-postsync-pass)
+#### configure
+configures the corresponding hardware class / patchclass. Sets the password-file for the linuxadmin in the client 
 
-### additional data (date: 8.3.2020)
-```
-etc/cups/client.conf
-etc/linuxmuster-client/onboot.d/01_wol.sh
-```
-those files might end up being delivered by linuxmuster-client-adsso on the client in the future.
+#### auto
+downloads the two files, verifies the archive integrity, unpacks it, copies the data to its final destination, configures as above and cleans up files 
+
+#### setpw
+sets the password for a local patchclass, provided that it uses the generic postsync-script + postsync.d files
 
 ## linuxmuster-mcpfd (make-client-package-for-download)
 create a package from your linuxclient-configuration.
@@ -107,6 +105,7 @@ to a maintainer who has write access to the download server.
 
 ```
 * Hardwareclass, patchclass and name of the cloop will all be converted to the given targetname ``-t targetname``. 
-* only relevant files will be added: *macct-file does not make sense to pack and roll out.
+* only relevant files will be added: 
+  * macct-file does not make sense to pack and roll out.
+  * all files that are generic (manjaro32-1119.cloop.postsync, manjaro/common/postsync.d/*lcst*, etc.) will not be shipped, the command linuxmuster-client on the client side will recreate them.
 * The maintainer of this Cloop-Package is supposed to ship relevant files in the postsyncdir **and** the corresponding postsync.d-files if needed.
-* If generic postsync.d-files are shipped with, the command linuxmuster-client will overwrite (and backup) them, thus rather write an issue here in github instead of shipping a custom xx-lcst-yyy file with your cloop-package.
