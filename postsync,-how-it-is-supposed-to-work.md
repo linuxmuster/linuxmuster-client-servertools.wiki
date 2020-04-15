@@ -13,7 +13,7 @@ Then it will call the postsync-procedure
 LINBO will call the ``/srv/linbo/hwclass.cloop.postsync`` file, which should generally be the universal postsync script, installed by linuxmuster-client-servertools or installed when linuxmuster-client is used to download a linux client package. That can be found under ``usr/lib/linuxmuster-client-servertools/generic.postsync``
 
 ### generic postsync.d/*
-The universal postsync script calls itself all the postsync.d-files located in ``/srv/linbo/linuxmuster-client/patchclass/common/postsync.d/*``. Again the linuxmuster-client-servertools installed several generic ones upon using linuxmuster-client. They can be found under ``/usr/lib/linuxmuster-client-servertools/generic.postsync.d/*``
+The universal postsync script calls itself all the postsync.d-files located in ``/srv/linbo/linuxmuster-client/patchclass/common/postsync.d/*``. Again the linuxmuster-client-servertools installed several generic ones upon using linuxmuster-client. They can be found under ``/usr/lib/linuxmuster-client-servertools/generic.postsync.d/*lcst*``
 
 ### postsync-directory
 The postsync-directory ``/srv/linbo/linuxmuster-client/patchclass/common/`` is used to be copied to the client. The postsync and postsync.d-files will modify those if they need individual configuration.
