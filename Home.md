@@ -10,3 +10,11 @@ Aus diesem Repo wird ein Debian-Paket erstellt "linuxmuster-client-servertools",
 ## Client herunterladen
 
 - [[Was macht linuxmuster-client?]]
+
+## Client starten (postsync)
+
+- [[Wie funktioniert der postsync?]]
+
+## Client selbst zur Verteilung erstellen
+
+- [[Wie funktioniert linuxmuster-mcpfd?]]
