@@ -5,13 +5,21 @@ Im Paket linuxmuster-client-servertools sind einige Vorlagen und das generische 
 
 - Die Konfigurationsdatei: 
   ```
-/etc/linuxmuster/client-servertools.conf
+  /etc/linuxmuster/client-servertools.conf
   ```
-/usr/lib/linuxmuster-client-servertools/generic.postsync
-/usr/lib/linuxmuster-client-servertools/generic.postsync.d/*
-/usr/lib/linuxmuster-client-servertools/postsync.data.d/*
-/var/cache/linuxmuster/client-servertools
-```
+- die Vorlage des universellen, generischen Postsync-Skripts und der Postsync-skripte, die eingebunden werden:
+  ```
+  /usr/lib/linuxmuster-client-servertools/generic.postsync
+  /usr/lib/linuxmuster-client-servertools/generic.postsync.d/*
+  ```
+- ein paar wenige, systemkritische Daten, die zum ersten Start des linuxclients notwendig sind, sind hier als Vorlagen abgelegt.
+  ```
+  /usr/lib/linuxmuster-client-servertools/postsync.data.d/*
+  ```
+- Das Cache-Verzeichnis, in dem der Download abgelegt wird:
+  ```
+  /var/cache/linuxmuster/client-servertools
+  ```
 
 Within the tar.bz2 files there are commonly the following files:
 
