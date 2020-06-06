@@ -4,9 +4,9 @@
 Im Paket linuxmuster-client-servertools sind einige Vorlagen und das generische Postsync-Skript enthalten.
 
 - Die Konfigurationsdatei: 
-```
+  ```
 /etc/linuxmuster/client-servertools.conf
-```
+  ```
 /usr/lib/linuxmuster-client-servertools/generic.postsync
 /usr/lib/linuxmuster-client-servertools/generic.postsync.d/*
 /usr/lib/linuxmuster-client-servertools/postsync.data.d/*
