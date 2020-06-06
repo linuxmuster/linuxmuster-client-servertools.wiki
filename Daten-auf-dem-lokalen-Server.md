@@ -3,17 +3,13 @@
 ### wichtige Daten im Paket
 Im Paket linuxmuster-client-servertools sind einige Vorlagen und das generische Postsync-Skript enthalten.
 
+- Die Konfigurationsdatei: 
 ```
 /etc/linuxmuster/client-servertools.conf
+```
 /usr/lib/linuxmuster-client-servertools/generic.postsync
 /usr/lib/linuxmuster-client-servertools/generic.postsync.d/*
 /usr/lib/linuxmuster-client-servertools/postsync.data.d/*
-/usr/sbin/linuxmuster-*
-/usr/share/linuxmuster-client-servertools/cloop-signing-key.gpg.pub
-/usr/share/linuxmuster-client-servertools/examples
-/usr/share/linuxmuster-client-servertools/examples/10-local-example-fix-cups-client
-/usr/share/linuxmuster-client-servertools/examples/10-local-example-fix-permissions
-/usr/share/linuxmuster-client-servertools/functions.inc
 /var/cache/linuxmuster/client-servertools
 ```
 
