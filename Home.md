@@ -6,4 +6,7 @@ Aus diesem Repo wird ein Debian-Paket erstellt "linuxmuster-client-servertools",
 
 - [[Daten auf dem Download-Server]]
 - [[Daten auf dem lokalen Server]]
-- [[client-data]]
+
+## Client herunterladen
+
+- [[Was macht linuxmuster-client?]]
