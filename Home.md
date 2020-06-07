@@ -6,11 +6,14 @@ Aus diesem Repo wird ein Debian-Paket erstellt "linuxmuster-client-servertools",
 
 - [[Daten auf dem Download-Server]]
 - [[Daten auf dem lokalen Server]]
-- [[Hintergedanken der Konfigurationsmöglichkeiten]]
 
 ## Client herunterladen
 
 - [[Was macht linuxmuster-client?]]
+
+## Wo ein Client überall konfiguriert werden könnte
+- [[Hintergedanken der Konfigurationsmöglichkeiten]]
+
 
 ## Client starten (postsync)
 
