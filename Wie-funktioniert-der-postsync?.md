@@ -50,4 +50,4 @@ linuxadmin|$6$Ilf0o6na$HAqwtPWv/ytOrCat0aQ0T07SjVsLZHngZ9CWiGInhgfT7zJnB/FA9b54a
 
 ### eigene verteilte Postsync-Skripte
 
-Jeder kann nach dem Muster oben eigene Skripte für die Korrektur der Cloop-Images pflegen. Dabei kann auf die Variablen und Funktionen aus LINBO zugegriffen werden.
+Jeder kann nach dem Muster oben eigene Skripte im Verzeichnis `/srv/linbo/linuxmuster-client/patchklasse/common/postsync.d/` für die Korrektur seines Cloop-Images pflegen. Dabei kann auf die [Variablen und Funktionen](https://github.com/linuxmuster/linuxmuster-linbo/wiki/Synchronisation#laufzeitumgebung-des-postsync-mechanismus) aus LINBO zugegriffen werden.
