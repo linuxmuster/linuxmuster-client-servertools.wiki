@@ -4,11 +4,12 @@ Ein Teil des synchronisierten Starts durch LINBO ist der Aufruf individueller Sk
 
 Das Postsync-Skript hat denselben Namen wie das CLOOP-Image mit der Endung `.postsync` statt `.cloop`
 
-Es wurde ein universelles Postsyncskript erstellt, dessen Verwendung sehr empfohlen wird, siehe 
-https://github.com/linuxmuster/linuxmuster-client-servertools/blob/v7/usr/lib/linuxmuster-client-servertools/generic.postsync
+Es wurde ein [universelles Postsync-Skript](https://github.com/linuxmuster/linuxmuster-client-servertools/blob/v7/usr/lib/linuxmuster-client-servertools/generic.postsync
+) erstellt, dessen Verwendung sehr empfohlen wird und das durch Verwendung des empfohlenen servertools auch automatisch an die richtige Stelle installiert wird.
 
 ## Das universelle Postsync-skript
 
+- es kann eines pro CLOOP-Image bestehen
 - loggt seine Aktionen in das Dateisystem des Clients nach `/mnt/var/log/postsync.log`.
 - bestimmt die Rechnergruppe des Clients
 - versucht, den Raum des Clients zu bestimmen
