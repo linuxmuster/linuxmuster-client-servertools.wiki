@@ -28,3 +28,26 @@ Es wurde ein [universelles Postsync-Skript](https://github.com/linuxmuster/linux
   - `/.description` im Client enthält die Beschreibung des CLOOPs aus dessen `.desc`-Datei
   - `/.lastsync` enthält den Zeitstempel, wann dieser Client zuletzt synchronisiert wurde
 
+## Verteilte Postsync-Skripte `postsync.d`
+
+Im Verzeichnis `/srv/linbo/linuxmuster-client/patchklasse/common/postsync.d/` können weitere Skripte abgelegt werden, die alphanumerisch abgearbeitet werden, daher ist die Namenskonvention `Ziffer_skriptname` sinnvoll.
+
+### vom Paket `linuxmuster-client-servertools` vorgegebene Skripte
+Ein paar wenige Skripte werden vom Paket linuxmuster-client-servertools mit Hilfe des Befehls `linuxmuster-client [configure|auto]` in das Patchklassenverzeichnis installiert, dabei handelt es sich um weitere generische Skripte, die bei den meisten Linuxdistributionen Dinge korrigieren, die speziell für den LINBO-Start korrigiert werden müssen und aus dem Vorlagenverzeichnis ins Patchklassenverzeichnis kopiert und an das System angepasst werden, u.a.
+
+**usr/lib/linuxmuster-client-servertools/generic.postsync.d/00-lcst-fix-initrd**: Behebt Probleme, die mit Links auf Kernel und initramdisk auftraten/auftreten können.
+
+**usr/lib/linuxmuster-client-servertools/generic.postsync.d/01-lcst-setlocalpasswords**: Setzt lokale Passwörter von Benutzern, wie `linuxadmin`, wenn in der Datei `/passwords` auf der Rootpartition des Clients `Benutzername|Crypthashes` abgespeichert werden, z.B. 
+```
+linuxadmin|$6$Ilf0o6na$HAqwtPWv/ytOrCat0aQ0T07SjVsLZHngZ9CWiGInhgfT7zJnB/FA9b54awyPOV9bvKwT9Yk5/U5ezS5r/
+```
+
+**usr/lib/linuxmuster-client-servertools/generic.postsync.d/03-lcst-fix-fstab**: ersetzt in der fstab nach vorgegebenem device/Label die Root-Partition, swap-Partitionen werden entfernt.
+
+**usr/lib/linuxmuster-client-servertools/generic.postsync.d/04-lcst-generate-hosts**: setzt mit Hilfe eines Templates die Datei `/etc/hosts` auf einen Client-individuellen Status.
+
+**usr/lib/linuxmuster-client-servertools/generic.postsync.d/09-lcst-fix-permissions**: korrigiert Zugriffsrechte und Besitzer von Dateien und Verzeichnissen, die zwangsläufig durch die Kopie vom Server die falschen Rechte besitzen (z.B. sshd-config)
+
+### eigene verteilte Postsync-Skripte
+
+Jeder kann nach dem Muster oben eigene Skripte für die Korrektur der Cloop-Images pflegen. Dabei kann auf die Variablen und Funktionen aus LINBO zugegriffen werden.
